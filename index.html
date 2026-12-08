@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a sintaxe C++ no navegador com exemplos e explicações em português.">
+  <meta name="theme-color" content="#faf8f4">
+  <title>C++ por Dentro</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap header-inner">
+      <a class="brand" href="./"><span aria-hidden="true">[C++]</span> C++ por Dentro</a>
+      <nav aria-label="Navegação">
+        <a href="#explorar" aria-current="page">Explorar</a>
+        <a href="#guia">Guia da sintaxe</a>
+      </nav>
+      <a class="repo-link" href="https://github.com/leoportogtr86/cpp-por-dentro">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap" id="explorar">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">C++ por Dentro</h1>
+      <p>Clique no código e veja como ele se organiza.</p>
+    </section>
+
+    <div class="toolbar">
+      <label for="example">Exemplo</label>
+      <select id="example" aria-label="Exemplo de código"></select>
+      <button id="reset" type="button" class="outline">Restaurar exemplo</button>
+    </div>
+
+    <div class="workspace" aria-label="Área de exploração de código">
+      <section class="panel code-panel" aria-labelledby="editor-title">
+        <div class="panel-head"><h2 id="editor-title">Código C++</h2><span>Editável</span></div>
+        <div class="editor">
+          <div class="gutter" aria-hidden="true"><div id="lines"></div></div>
+          <div class="source">
+            <pre id="highlight" aria-hidden="true"></pre>
+            <textarea id="source-code" aria-labelledby="editor-title" aria-describedby="editor-hint"
+              placeholder="Cole ou escreva C++ aqui" maxlength="24000" spellcheck="false"
+              autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+          </div>
+        </div>
+        <p class="panel-foot" id="editor-hint">Edite o exemplo ou cole o seu código.</p>
+      </section>
+
+      <section class="panel tree-panel" aria-labelledby="tree-title">
+        <div class="panel-head"><h2 id="tree-title">Árvore sintática</h2></div>
+        <div id="tree" class="tree-body" tabindex="0" aria-label="Estrutura do código"></div>
+        <div class="panel-foot" id="status" role="status">Carregando o analisador…</div>
+        <button id="retry" type="button" class="outline retry" hidden>Tentar de novo</button>
+      </section>
+
+      <aside class="panel inspector" aria-labelledby="inspect-title">
+        <div class="panel-head"><h2 id="inspect-title">Por dentro</h2></div>
+        <div class="inspector-body" aria-live="polite">
+          <h3 id="node-title">Escolha um trecho</h3>
+          <p id="node-help">Clique no código ou em um item da árvore para ver o que ele faz.</p>
+          <div id="node-detail" class="node-detail" hidden>
+            <h4>Localização no código</h4>
+            <p id="node-position"></p>
+            <code id="node-type" class="node-kind"></code>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <details class="guide" id="guia">
+      <summary>Guia rápido da sintaxe</summary>
+      <p>Na árvore, cada item é uma peça da estrutura do código. Uma função pode conter um bloco, e esse bloco pode conter um laço. Use as setas para abrir os ramos e clique nos nomes para ver a explicação.</p>
+      <p>O analisador identifica a estrutura. Ele não compila, não abre cabeçalhos e não verifica tipos nem se o programa funciona como você esperava.</p>
+    </details>
+    <noscript>Ative o JavaScript para usar o analisador.</noscript>
+  </main>
+
+  <footer class="wrap footer">Análise no seu navegador <span aria-hidden="true">·</span> Não compila nem executa o código</footer>
+</body>
+</html>
